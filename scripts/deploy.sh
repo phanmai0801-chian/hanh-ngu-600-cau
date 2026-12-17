@@ -16,7 +16,7 @@ const updated = css.replace(
   /(font-size *: *)([0-9]*[.]?[0-9]+)px/g,
   (match, property, rawSize) => {
     const size = Number(rawSize);
-    const factor = size <= 13 ? 1.2 : size <= 24 ? 1.1 : 1.08;
+    const factor = size <= 13 ? 1.25 : size <= 24 ? 1.15 : 1.10;
     const nextSize = Math.round(size * factor * 10) / 10;
     return `${property}${nextSize}px`;
   }
