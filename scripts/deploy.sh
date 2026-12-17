@@ -16,13 +16,28 @@ const updated = css.replace(
   /(font-size *: *)([0-9]*[.]?[0-9]+)px/g,
   (match, property, rawSize) => {
     const size = Number(rawSize);
-    const factor = size <= 13 ? 1.25 : size <= 24 ? 1.15 : 1.10;
+    const factor = size <= 13 ? 1.32 : size <= 24 ? 1.23 : 1.14;
     const nextSize = Math.round(size * factor * 10) / 10;
     return `${property}${nextSize}px`;
   }
 );
 fs.writeFileSync(path, updated);
-console.log('Typography enlarged across the site.');
+
+// Slightly strengthen text contrast without changing the site's palette.
+fs.appendFileSync(path, `
+
+:root {
+  --ink: #20382d;
+  --text: #3d4c42;
+  --muted: #707e73;
+}
+:root[data-theme="dark"] {
+  --ink: #eff3e9;
+  --text: #c9d4c7;
+  --muted: #9dad9d;
+}
+`);
+console.log('Typography enlarged and text contrast strengthened.');
 NODE
 
 # Fail the build rather than publishing a partial site.
