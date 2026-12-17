@@ -37,7 +37,16 @@ fs.appendFileSync(path, `
   --muted: #9dad9d;
 }
 `);
-console.log('Typography enlarged and text contrast strengthened.');
+/* Keep the Chinese sidebar motto together on a single line. */
+fs.appendFileSync(path, `
+
+.sidebar-note p {
+  white-space: nowrap;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+`);
+console.log('Typography enlarged, contrast strengthened, and sidebar motto kept on one line.');
 NODE
 
 # Fail the build rather than publishing a partial site.
