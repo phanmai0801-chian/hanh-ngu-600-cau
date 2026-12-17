@@ -13,7 +13,7 @@ import fs from 'node:fs';
 const path = 'public/styles.css';
 const css = fs.readFileSync(path, 'utf8');
 const updated = css.replace(
-  /(font-size\\s*:\\s*)([0-9]*\\.?[0-9]+)px/g,
+  /(font-size *: *)([0-9]*[.]?[0-9]+)px/g,
   (match, property, rawSize) => {
     const size = Number(rawSize);
     const factor = size <= 13 ? 1.2 : size <= 24 ? 1.1 : 1.08;
