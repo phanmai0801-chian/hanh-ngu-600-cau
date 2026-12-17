@@ -46,7 +46,24 @@ fs.appendFileSync(path, `
   letter-spacing: 1px;
 }
 `);
-console.log('Typography enlarged, contrast strengthened, and sidebar motto kept on one line.');
+/* Keep the brand tagline below the logo on one line. */
+fs.appendFileSync(path, `
+
+.brand {
+  gap: 8px;
+  padding-right: 2px;
+}
+.brand > span:last-child {
+  min-width: 0;
+  flex: 1;
+}
+.brand-caption {
+  white-space: nowrap;
+  font-size: 5.5px;
+  letter-spacing: .35px;
+}
+`);
+console.log('Brand tagline kept on one line.');
 NODE
 
 # Fail the build rather than publishing a partial site.
