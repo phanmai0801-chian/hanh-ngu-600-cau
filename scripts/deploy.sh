@@ -5,6 +5,26 @@ set -euo pipefail
 mkdir -p public
 cat .deploy/site-*.b64 | tr -d '\r\n' | base64 -d | tar -xz -C public
 
+# Increase the site's typography while keeping its existing layout and palette.
+# Small interface text gets a more noticeable boost for readability.
+node --input-type=module <<'NODE'
+import fs from 'node:fs';
+
+const path = 'public/styles.css';
+const css = fs.readFileSync(path, 'utf8');
+const updated = css.replace(
+  /(font-size\\s*:\\s*)([0-9]*\\.?[0-9]+)px/g,
+  (match, property, rawSize) => {
+    const size = Number(rawSize);
+    const factor = size <= 13 ? 1.2 : size <= 24 ? 1.1 : 1.08;
+    const nextSize = Math.round(size * factor * 10) / 10;
+    return `${property}${nextSize}px`;
+  }
+);
+fs.writeFileSync(path, updated);
+console.log('Typography enlarged across the site.');
+NODE
+
 # Fail the build rather than publishing a partial site.
 test -s public/index.html
 test -s public/styles.css
