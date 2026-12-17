@@ -20,8 +20,9 @@ for (let chapter = 1; chapter <= 6; chapter++) {
     const path = `public/data/xh${chapter}-l${level}.json`;
     const value = JSON.parse(fs.readFileSync(path, 'utf8'));
     const count = Array.isArray(value) ? value.length : (value.questions?.length ?? 0);
-    if (count !== 100) {
-      throw new Error(`${path}: expected 100 questions, found ${count}`);
+    const expected = level === 3 ? 34 : 33;
+    if (count !== expected) {
+      throw new Error(`${path}: expected ${expected} questions, found ${count}`);
     }
     total += count;
   }
